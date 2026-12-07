@@ -4,7 +4,7 @@ services:
     image: mailflare:local
     restart: unless-stopped
     ports:
-      - "25:25"       # inbound SMTP (point your domain's MX here)
+      - "251:251"       # inbound SMTP (point your domain's MX here)
     env_file: .env
     depends_on:
         db:
