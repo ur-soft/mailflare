@@ -1,18 +1,15 @@
 services:
   mailflare:
-    build: .
-    image: mailflare:local
+    image: ghcr.io/hieunc229/mailflare:latest
     restart: unless-stopped
-    ports:
-      - "25:25"       # inbound SMTP (point your domain's MX here)
+    ports: ["25:25"]
     env_file: .env
     depends_on:
-        db:
+        postgresql:
           condition: service_healthy
-    volumes:
-      - mailflare-data:/data
+    volumes: ["data:/data"]
 
-  db:
+  postgresql:
     image: postgres:17
     restart: unless-stopped
     healthcheck:
@@ -24,9 +21,8 @@ services:
       POSTGRES_USER: "${POSTGRES_USER}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
       POSTGRES_DB: "${POSTGRES_DB}"
-    volumes:
-      - mailflare-db:/var/lib/postgresql/data
+    volumes: ["postgresql:/var/lib/postgresql"]
 
 volumes:
-  mailflare-data:
-  mailflare-db:
+  data:
+  postgresql:
